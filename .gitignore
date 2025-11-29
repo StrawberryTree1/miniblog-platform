@@ -1,0 +1,9 @@
+# Dependencies
+/node_modules
+
+# Database Files (IMPORTANT for Node/SQLite projects)
+/blog.db
+
+# Logs
+npm-debug.log*
+.DS_Store

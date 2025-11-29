@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <title><%= post.title %></title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    </head>
+<body>
+    <div class="container my-5">
+        
+        <p class="mb-4">
+            <a href="/" class="btn btn-sm btn-outline-secondary">
+                ← Back to All Posts
+            </a>
+        </p>
+        
+        <% if (message) { %>
+            <div class="alert <%= error ? 'alert-danger' : 'alert-success' %>" role="alert">
+                <%= message %>
+            </div>
+        <% } %>
+        
+        <article class="p-4 bg-white shadow-sm border rounded mb-5">
+            <h1 class="display-5 mb-1 text-dark"><%= post.title %></h1>
+            
+            <p class="text-muted small border-bottom pb-2 mb-3">
+                By <strong><%= post.author %></strong> |
+                Posted on <%= new Date(post.created_at).toLocaleDateString() %> 
+            </p>
+            
+            <div class="post-content fs-5 pb-4">
+                <%- post.content %> 
+            </div>
+
+            <% if (canModify) { %>
+                <div class="post-actions pt-3 border-top">
+                    <p class="mb-0">
+                        <a href="/post/<%= post.id %>/edit" class="btn-secondary me-2">
+                            Edit Post
+                        </a>
+                        <a href="/post/<%= post.id %>/delete" class="btn-secondary me-1">
+                            Delete Post
+                        </a>
+                    </p>
+                </div>
+            <% } %>
+        </article>
+        
+        <hr class="my-5">
+        
+        <section class="comment-form-section">
+            <% if (loggedIn) { %>
+                <h2 class="h4 mb-3">Leave a Comment</h2>
+                <form action="/post/<%= post.id %>/comment" method="POST" class="p-3 bg-light border rounded">
+                    <div class="mb-3">
+                        <textarea name="commentContent" rows="5" placeholder="Write your comment here..." required class="form-control"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Post Comment</button>
+                </form>
+            <% } else { %>
+                <div class="alert alert-info" role="alert">
+                    <p class="mb-0">Please <a href="/login" class="alert-link fw-bold">log in</a> to leave a comment.</p>
+                </div>
+            <% } %>
+        </section>
+
+        <hr class="my-5">
+
+        <section class="comments-section">
+            <h2 class="h4 mb-4">Comments (<%= comments.length %>)</h2>
+            
+            <% if (comments.length === 0) { %>
+                <p class="text-muted">No comments yet. Be the first to comment!</p>
+            <% } else { %>
+                <div class="list-group">
+                    <% comments.forEach(comment => { %>
+                        <div class="list-group-item list-group-item-action flex-column align-items-start mb-2"> 
+                            <div class="d-flex w-100 justify-content-between">
+                                <h5 class="mb-1 h6"><%= comment.author_username %></h5>
+                                <small class="text-muted"><%= new Date(comment.created_at).toLocaleString() %></small>
+                            </div>
+                            <p class="mb-1 mt-2"><%= comment.content %></p>
+                            </div>
+                    <% }) %>
+                </div>
+            <% } %>
+        </section>
+        
+        <hr class="my-5">
+
+        <% if (loggedIn) { %>
+            <div class="d-grid gap-2 d-md-block text-center">
+                <a href="/dashboard" class="btn btn-outline-info me-2">Dashboard</a>
+                <a href="/create-post" class="btn btn-outline-success me-2">Write a Post</a>
+                <a href="/logout" class="btn btn-outline-secondary">Logout</a>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>
